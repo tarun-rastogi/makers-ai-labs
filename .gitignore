@@ -34,3 +34,5 @@ Thumbs.db
 .venv-logo/
 *.tsbuildinfo
 next-env.d.ts
+.vercel
+.env*
