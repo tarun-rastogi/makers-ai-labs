@@ -2176,3 +2176,47 @@ body.maple-site-bg {
   }
 }
 
+/* Privacy policy document prose */
+.maple-privacy-section h3 {
+  margin-top: 0.25rem;
+  color: var(--maple-ink-heading);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 640px) {
+  .maple-privacy-section h3 {
+    font-size: 16px;
+  }
+}
+
+.maple-privacy-section ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  list-style: disc;
+}
+
+.maple-privacy-section li {
+  margin-top: 0.4rem;
+}
+
+.maple-privacy-section li::marker {
+  color: #94a3b8;
+}
+
+.maple-privacy-section a {
+  font-weight: 600;
+  color: #1447e6;
+  text-underline-offset: 4px;
+}
+
+.maple-privacy-section a:hover {
+  text-decoration: underline;
+}
+
+.maple-privacy-section strong {
+  color: #0f172a;
+  font-weight: 600;
+}
+
