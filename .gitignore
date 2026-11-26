@@ -24,6 +24,7 @@ deprecated_maple_website/.env.*.local
 # local Next build artifacts if any appear at root
 .next/
 out/
+.vercel-out/
 
 # debug logs
 npm-debug.log*
