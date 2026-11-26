@@ -1,0 +1,5 @@
+deprecated_maple_website
+docs
+.venv-logo
+*.md
+!README.md

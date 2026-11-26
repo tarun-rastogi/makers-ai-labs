@@ -1,28 +1,3 @@
-# dependencies
-node_modules/
-.pnp
-.pnp.js
-
-# Next.js
-.next/
-out/
-
-# production build
-build/
-dist/
-
-# environment variables
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# debug logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
 # OS
 .DS_Store
 Thumbs.db
@@ -31,8 +6,30 @@ Thumbs.db
 .vscode/
 .idea/
 
-.venv-logo/
-*.tsbuildinfo
-next-env.d.ts
-.vercel
-.env*
+# local env / secrets (if any appear at root)
+.env
+.env.*
+
+# archived Next.js site dependencies and build output
+deprecated_maple_website/node_modules/
+deprecated_maple_website/.next/
+deprecated_maple_website/.vercel/
+deprecated_maple_website/.venv-logo/
+deprecated_maple_website/*.tsbuildinfo
+deprecated_maple_website/next-env.d.ts
+deprecated_maple_website/.env
+deprecated_maple_website/.env.local
+deprecated_maple_website/.env.*.local
+
+# local Next build artifacts if any appear at root
+.next/
+out/
+
+# debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+.next/
+
+.vercel/

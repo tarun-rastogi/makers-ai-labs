@@ -1,5 +1,7 @@
-<!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
+# Agent notes — Maple AI Technologies
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
-<!-- END:nextjs-agent-rules -->
+The live site at the project root is a **static HTML/CSS** website (`index.html`, `styles.css`, and related assets).
+
+The previous Next.js App Router site is archived in `deprecated_maple_website/`. Do not modify that archive unless the user explicitly asks to revive or inspect it.
+
+Do not treat Merrakii client trees as part of this project.
