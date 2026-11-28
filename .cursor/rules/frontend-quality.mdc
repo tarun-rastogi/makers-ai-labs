@@ -1,0 +1,106 @@
+---
+description: Senior Next.js frontend standards for mapleAI public-facing UI
+alwaysApply: true
+---
+
+# mapleAI Frontend Quality
+
+Ship like a senior Next.js engineer on a public marketing site. Prefer clear composition, reuse, and typed content. Naive shortcuts, copy-paste UI, and silent a11y/SEO regressions are not acceptable.
+
+## Components & structure
+
+- Extract shared UI once under `src/components/` (or a feature folder) and import it — never duplicate markup across pages.
+- Prefer composition and colocated hooks/context over prop drilling more than 1–2 levels.
+- Public components: semantic HTML, keyboard access, meaningful `alt`/`aria-*`, stable layout (no CLS), and Next.js `Link` / `Image` where appropriate.
+
+## Overlays, sticky chrome & layout stability
+
+- **Sticky header height** measures only the visible bar (`HeaderGlass` / `BarInner`), never expanded drawers, search panels, or mega-menus. `--maple-header-height` must stay stable when toggles open; do not attach `ResizeObserver` to a wrapper that contains overlay content.
+- **Mobile nav, search, and flyouts** are `position: fixed` (or absolute within a non-growing shell) below `top: var(--maple-header-height)`. They must not sit in normal document flow inside sticky `<header>` — that inflates header height and shifts the whole page.
+- **Stacking**: bar chrome above scrim above panel; keep `z-index` / `isolation` explicit on the header root. Add a dismiss scrim while modal menus are open.
+- **Scroll lock without CLS**: do not rely on `body { overflow: hidden }` alone — removing the scrollbar shifts centered layout. Use a fixed-body lock that preserves `scrollY` (see `src/lib/bodyScrollLock.ts`) and set `scrollbar-gutter: stable` on `html`.
+- **Before shipping header/nav changes**: at mobile width, opening the menu must not change `--maple-header-height` on `<html>`, must not push `<main>`, and must not cause measurable CLS on the header bar or page chrome.
+
+## CLS (layout stability)
+
+- **No intentional layout shift** on user interaction: toggles, menus, tabs, accordions, and search overlays must not move content the user is already looking at (reserve space, overlay, or use fixed positioning).
+- **Reserved dimensions**: header bar, hero media, logos, and sticky CTAs need explicit `min-height` / `min-width` (or Next `Image` `width`/`height`) so hydration and font load do not jump layout.
+- **Chrome tokens stay stable**: `--maple-header-height` and other layout CSS variables must not spike when overlays open; measure only the persistent bar.
+- **Verify interactively** before merge: DevTools Performance → check Layout Shift when opening mobile nav, search, and chat; fix any shift before shipping.
+
+```tsx
+// ❌ BAD — duplicate brand markup + drilled logo props
+function Page({ logoSrc }: { logoSrc: string }) { /* … */ }
+
+// ✅ GOOD — shared lockup; content imported at the leaf
+import { MapleBrandLockup } from "@/components/maple-brand-lockup";
+```
+
+## CSS
+
+- No inline styles (`style={{…}}`) and no ad-hoc `<style>` tags in components.
+- Do not grow a single bulk stylesheet. Keep `globals.css` to tokens, resets, and truly global chrome only.
+- Chunk custom CSS per component or use-case (e.g. `maple-brand-lockup.css`, `site-header.css`) and import from that component.
+- Tailwind utilities on the component are fine; one-off visual rules belong in the component’s CSS chunk, not globals.
+
+## Content
+
+- All user-facing copy, labels, nav, and media metadata live under `src/content/` — not hardcoded in JSX.
+- Key shape: `<page>_<section>_<key-name>` (snake_case). Export typed constants; components import keys/values, they do not own the strings.
+
+```ts
+// src/content/home.ts
+export const home_hero_headline = "…" as const;
+export const home_hero_cta_label = "…" as const;
+```
+
+```tsx
+// ✅ GOOD
+import { home_hero_headline, home_hero_cta_label } from "@/content/home";
+```
+
+- Shared cross-page content (brand, nav, scheduling) stays in dedicated content modules and is reused — do not fork copies per page.
+
+## SEO (SERP, crawl, ranking)
+
+- Every indexable route needs unique `title`, `description`, canonical URL, Open Graph / Twitter metadata (`metadata` or `generateMetadata`). No duplicate titles or thin placeholder copy.
+- Crawlable HTML first: headings (`h1` once), semantic landmarks, internal links via `next/link`, real text (not only images/canvas). Do not hide primary copy behind client-only fetches.
+- Rank-safe defaults: fast LCP/CLS (Next `Image`, reserved sizes), no soft-404s, `notFound()` for missing slugs, stable URLs. Keep crawl budget clean — no orphan pages, no infinite param traps.
+- When adding/renaming a public route, update crawl surfaces in the same change: `src/app/sitemap.ts`, `src/app/robots.ts`, and `public/llms.txt` (or app route that serves it).
+
+## Crawl files
+
+- `robots.ts`: allow public pages; disallow private/API/preview paths; always point `sitemap` + `host` at the production origin.
+- `sitemap.ts`: include every indexable URL (static + `generateStaticParams` routes like products). Set sensible `changeFrequency` / `priority`; keep `lastModified` honest when content changes.
+- `llms.txt`: machine-readable site summary for LLM crawlers — product/company facts, key URLs, contact. Keep it in sync with public IA; no secrets.
+
+## Styled Components & hydration
+
+- Use the official App Router `StyledComponentsRegistry`: `StyleSheetManager` + `ServerStyleSheet` **on the server only**; client render is `{children}` so injected `<style>` tags hydrate without re-issuing rule hashes.
+- Enable `compiler.styledComponents` (`ssr`, `displayName`, `namespace`, `topLevelImportPaths`) in `next.config.ts`.
+- Default local dev to **webpack** (`next dev`); `next dev --turbopack` can emit mismatched styled-components class hashes (e.g. `gryvkO` vs `iXHhFt` on `BarInner`) until transforms match prod — use `dev:turbo` only when you accept that risk.
+- Critical chrome (`BarInner`, layout shells): single `styled.*` per DOM node — no `styled(StyledChild)` stacks; avoid shared `css` fragments on those nodes if registration order can differ between server and client bundles.
+
+## Next.js chunks & rendering
+
+- Split by route/feature: prefer `next/dynamic` for heavy below-fold or interactive islands (chatbot, mega-menus) so marketing HTML stays lean. Avoid pulling client-only libs into shared server layouts.
+- Mark `"use client"` only at the leaves that need state/effects/browser APIs. Default pages/layouts are Server Components.
+
+| Strategy | Use when |
+| --- | --- |
+| **SSG** | Stable marketing pages, product/service detail with known slugs (`generateStaticParams`) |
+| **ISR** | Content that refreshes periodically (`export const revalidate = …`) without full rebuild |
+| **SSR** | Request-time personalization, auth-gated, or truly dynamic data that must not be stale at edge |
+| **CSR** | Post-hydration UI only (widgets, forms state) — never the sole source of indexable copy |
+
+```tsx
+// ✅ SSG product pages
+export function generateStaticParams() {
+  return allProducts.map((p) => ({ slug: p.slug }));
+}
+
+// ✅ Heavy island — client chunk, not in critical path
+const MapleChatbot = dynamic(() => import("@/features/chatbot/maple-chatbot"), {
+  ssr: false,
+});
+```

@@ -1,0 +1,41 @@
+---
+description: Maple AI repo workflow — Bun only, verify after edits, no browser automation
+alwaysApply: true
+---
+
+# Maple AI Technologies — agent workflow
+
+## Package manager: Bun only
+
+- Use **Bun** for installs, scripts, and one-off CLI runs in this repo.
+- **Do not** use `npm`, `npx`, `yarn`, or `pnpm` unless the user explicitly overrides.
+
+```bash
+# ✅ GOOD
+bun install
+bun run dev
+bun run build
+bun run lint
+bun run typecheck
+bunx <pkg>
+
+# ❌ BAD
+npm install
+npx eslint .
+yarn build
+```
+
+## Verify after major edits
+
+After substantive code changes (new features, refactors, multi-file fixes), run from `mapleaitechnologies/`:
+
+```bash
+bun run lint && bun run typecheck
+```
+
+Fix reported issues before considering the task done. Skip only for trivial one-line edits the user labels as such.
+
+## No browser automation
+
+- **Do not** use Cursor browser / IDE browser tools (navigate, snapshot, click, CDP, screenshots in the embedded browser, etc.) for this project.
+- Prefer source inspection, shell commands, and local `bun run build` when verification is needed.
