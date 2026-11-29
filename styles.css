@@ -24,11 +24,12 @@
   .hero-copy{padding-left:12px;padding-right:12px;}
   .hero-stage h1{white-space:nowrap;}
 }
-.maple-nav-logo{display:block;height:83.2px;width:auto;max-width:none;object-fit:contain;background:transparent;}
+.maple-nav-logo{display:block;height:70px;width:auto;max-width:none;object-fit:contain;background:transparent;}
 html{background-color:#fff;}
-.maple-nav-offset{background-color:#fff;}
-.maple-nav-bar{background-color:#fff;height:95px;}
-.maple-nav-bar header{height:95px;padding-top:0;padding-bottom:0;box-sizing:border-box;}
+.maple-nav-offset{background-color:#fff;height:80px;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box;}
+.maple-nav-bar ~ div[aria-hidden="true"]:has(.maple-nav-logo-space){height:80px;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box;}
+.maple-nav-bar{background-color:#fff;height:80px;box-sizing:border-box;border-bottom:1px solid #E2E8F0;}
+.maple-nav-bar header{height:80px;padding-top:0;padding-bottom:0;box-sizing:border-box;}
 .maple-nav-bar nav>.group>a,
 .maple-nav-bar nav>.group>.maple-nav-menu-trigger,
 .maple-nav-bar nav>a{color:#0F172A;}
@@ -38,8 +39,8 @@ html{background-color:#fff;}
 .maple-nav-menu-trigger{font:inherit;letter-spacing:inherit;text-align:inherit;background:none;border:none;padding:0;margin:0;cursor:default;}
 .maple-nav-bar a[class*="text-[#FFFFFF]"]{color:#0F172A;}
 .maple-nav-bar img[src*="hamburger.svg"]{filter:brightness(0);}
-.maple-nav-logo-space{height:71px;width:96px;}
-@media (min-width:1536px){.maple-nav-logo{height:102.4px;}.maple-nav-logo-space{height:98px;width:120px;}.maple-nav-bar,.maple-nav-bar header{height:170px;}}
+.maple-nav-logo-space{height:0;width:0;overflow:hidden;}
+@media (min-width:1536px){.maple-nav-logo{height:70px;}.maple-nav-bar,.maple-nav-bar header{height:80px;}}
 .maple-footer-row{align-items:flex-start;}
 .maple-footer-logo{display:block;height:72px;width:auto;flex-shrink:0;object-fit:contain;background:transparent;}
 .maple-footer-brand{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding-left:1rem;padding-right:1rem;}
