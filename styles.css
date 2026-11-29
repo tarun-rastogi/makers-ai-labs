@@ -40,6 +40,23 @@ html{background-color:#fff;}
 .maple-nav-bar a[class*="text-[#FFFFFF]"]{color:#0F172A;}
 .maple-nav-bar img[src*="hamburger.svg"]{filter:brightness(0);}
 .maple-nav-logo-space{height:0;width:0;overflow:hidden;}
+@media (max-width:1023px){
+  .maple-nav-logo{height:36px;width:auto;max-width:100%;}
+  .maple-nav-bar,
+  .maple-nav-bar header,
+  .maple-nav-offset,
+  .maple-nav-bar ~ div[aria-hidden="true"]:has(.maple-nav-logo-space){height:60px;}
+  .maple-nav-bar header>a[aria-label="Maple AI home"]{min-width:0;flex:0 1 auto;}
+  .maple-nav-bar header>div.lg\:hidden{flex-shrink:0;gap:8px;}
+  .maple-nav-bar header>div.lg\:hidden>a{
+    padding:8px 12px;
+    border-radius:4px;
+    font-size:13px;
+    line-height:1.2;
+    white-space:nowrap;
+  }
+  .maple-nav-bar header>div.lg\:hidden>button{padding:4px;}
+}
 @media (min-width:1536px){.maple-nav-logo{height:70px;}.maple-nav-bar,.maple-nav-bar header{height:80px;}}
 .maple-footer-row{align-items:flex-start;}
 .maple-footer-logo{display:block;height:72px;width:auto;flex-shrink:0;object-fit:contain;background:transparent;}
@@ -165,6 +182,10 @@ img.fit[src*="maple_logo_leaf_miniature"]{
 @media (min-width:1536px){
   #ai-software-development,
   #products{scroll-margin-top:170px;}
+}
+@media (max-width:1023px){
+  #ai-software-development,
+  #products{scroll-margin-top:60px;}
 }
 .maple-hero-glass-cta{text-decoration:none;}
 .maple-ai-services{

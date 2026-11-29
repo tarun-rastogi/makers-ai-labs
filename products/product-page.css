@@ -147,7 +147,6 @@
   .cm-footer { align-items: flex-start; flex-wrap: wrap; }
 }
 @media (max-width: 480px) {
-  .maple-nav-bar .maple-nav-logo { max-width: 112px; height: 70px; }
   .maple-nav-bar header { padding-inline: 12px; }
   .maple-nav-bar a[href^="tel:"] { padding-inline: 12px; }
 }
