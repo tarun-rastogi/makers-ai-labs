@@ -14,6 +14,8 @@
 .maple-marquee-track:hover{animation-play-state:paused;}
 @keyframes maple-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.maple-marquee-track{animation:none;}}
+.dku-marquee-item--stack{--marquee-w:auto;height:50px;background:#fff;color:#0F172A;}
+.maple-products-section + .maple-products-section{border-top:1px solid #CAD5E2;}
 
 @media (min-width:1024px){
   .hero-frame{padding-left:12px;padding-right:12px;}
@@ -361,6 +363,8 @@ img.fit[src*="maple_logo_leaf_miniature"]{
   align-items: center;
   gap: .32em;
 }
+.mb-15{margin-bottom:calc(var(--spacing) * 15);}
+.mt-15{margin-top:calc(var(--spacing) * 15);}
 .homepage-product-heading img {
   width: auto;
   height: 1.26em;
