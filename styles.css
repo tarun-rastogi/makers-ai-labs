@@ -23,6 +23,8 @@
   .hero-stage h1{white-space:nowrap;}
 }
 .maple-nav-logo{display:block;height:83.2px;width:auto;max-width:none;object-fit:contain;background:transparent;}
+html{background-color:#fff;}
+.maple-nav-offset{background-color:#fff;}
 .maple-nav-bar{background-color:#fff;height:95px;}
 .maple-nav-bar header{height:95px;padding-top:0;padding-bottom:0;box-sizing:border-box;}
 .maple-nav-bar nav>.group>a,
