@@ -4,7 +4,7 @@
   "private": true,
   "description": "Maple AI Technologies static marketing website",
   "scripts": {
-    "build": "mkdir -p .vercel-out && cp -R index.html privacy.html terms.html styles.css favicon.ico images videos use-cases products deliverable .vercel-out/ && cp vercel.json .vercel-out/ 2>/dev/null || true",
+    "build": "mkdir -p .vercel-out && cp -R index.html privacy.html terms.html styles.css favicon.ico images videos use-cases products services deliverable .vercel-out/ && cp vercel.json .vercel-out/ 2>/dev/null || true",
     "start": "python3 -m http.server 3000"
   }
 }

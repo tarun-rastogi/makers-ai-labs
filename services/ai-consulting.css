@@ -1,0 +1,12 @@
+.consulting-page .cm-hero h1 {
+  max-width: 21ch;
+  font-size: clamp(40px, 4.3vw, 68px);
+  margin-top: 18px;
+}
+.consulting-page .cm-hero-art { border-radius: 6px; }
+.consulting-page #consultation { scroll-margin-top: 110px; }
+.consulting-email { margin-top: 18px; }
+.consulting-email a, .consulting-page .dev-faq a { text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 901px) {
+  .consulting-page .cm-hero-inner { grid-template-columns: 1.1fr 1fr; }
+}

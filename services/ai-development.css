@@ -1,0 +1,43 @@
+.development-page .cm-hero-art { border-radius: 6px; }
+.dev-band { padding-block: clamp(54px, 6.2vw, 96px); }
+.dev-band h2 { max-width: 29ch; margin-inline: auto; }
+.dev-tint { background: #f1f9fc; }
+.dev-lead { max-width: 62ch; margin: 24px auto 0; text-align: center; line-height: 1.6; }
+.dev-metrics, .dev-cards, .dev-stories {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+  gap: clamp(20px, 3vw, 42px);
+  margin-top: clamp(32px, 4vw, 58px);
+}
+.dev-metrics a { border-left: 2px solid #00b4d8; padding: 0 20px; }
+.dev-metrics strong { display: block; font-size: clamp(38px, 4.4vw, 68px); font-weight: 400; color: #006c88; line-height: 1.15; }
+.dev-metrics span { display: block; max-width: 30ch; margin-top: 10px; }
+.dev-metrics a:hover span, .dev-stories a:hover span { text-decoration: underline; }
+.dev-cards article, .dev-stories a { border: 1px solid #cfdee5; border-radius: 6px; overflow: hidden; background: white; }
+.dev-cards img { width: 100%; aspect-ratio: 1.9; height: auto; object-fit: cover; }
+.dev-cards h3, .dev-stories h3 { font-size: clamp(25px, 2.3vw, 35px); }
+.dev-cards h3 { margin: 22px 22px 12px; }
+.dev-cards p { margin: 0 22px 26px; }
+.dev-cards p, .dev-rows dd, .dev-faq p, .dev-form p, .dev-metrics span { color: #334155; line-height: 1.6; }
+.dev-rows, .dev-faq { width: min(100%, 940px); margin: clamp(32px, 4vw, 55px) auto 0; }
+.dev-rows > div, .dev-faq details { border-bottom: 1px solid #cbdbe1; }
+.dev-rows > div { display: grid; grid-template-columns: 1fr 1.7fr; gap: 24px; padding-block: 23px; }
+.dev-rows dt, .dev-faq summary { font-weight: 600; font-size: clamp(18px, 1.5vw, 22px); }
+.dev-stories a { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(20px, 2.5vw, 36px); }
+.dev-stories img { width: 145px; height: 65px; object-fit: contain; object-position: left center; }
+.dev-stories h3 { margin: 24px 0; }
+.dev-stories span { margin-top: auto; color: #006c88; }
+.dev-faq summary { padding-block: 19px; cursor: pointer; }
+.dev-faq summary::marker { color: #007b98; }
+.dev-faq p { max-width: 75ch; padding-bottom: 22px; }
+.dev-callout { background: #102c42; color: white; text-align: center; }
+.dev-form { display: grid; gap: 20px; max-width: 650px; margin: 36px auto 0; }
+.dev-form label { display: grid; gap: 6px; font-weight: 600; }
+.dev-form input, .dev-form textarea { width: 100%; background: #fbfdfe; border: 1px solid #95acb8; border-radius: 4px; padding: 12px; font: inherit; font-weight: 400; }
+.dev-form textarea { resize: vertical; }
+.dev-form button { justify-self: start; cursor: pointer; margin: 0; }
+.dev-form p { font-size: 14px; }
+.dev-form p a { color: #006c88; text-decoration: underline; overflow-wrap: anywhere; }
+@media (max-width: 680px) {
+  .dev-rows > div { grid-template-columns: 1fr; gap: 6px; }
+}
