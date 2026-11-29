@@ -151,6 +151,13 @@ img.fit[src*="maple_logo_leaf_miniature"]{
 .maple-use-case__back:hover{text-decoration:underline;}
 
 /* Explore Our AI Software Development Services */
+#ai-software-development,
+#products{scroll-margin-top:95px;}
+@media (min-width:1536px){
+  #ai-software-development,
+  #products{scroll-margin-top:170px;}
+}
+.maple-hero-glass-cta{text-decoration:none;}
 .maple-ai-services{
   width:100%;
   background:#F8FAFC;
