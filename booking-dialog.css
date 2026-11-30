@@ -53,15 +53,16 @@
 .bk-form-panel {
   min-height: 0;
   overflow: auto;
-  padding: 28px 28px 24px;
+  padding: 16px 28px 0;
+  scroll-padding-bottom: 92px;
 }
 
 .bk-form-head {
   display: flex;
   gap: 14px;
   align-items: flex-start;
-  margin: 0 0 22px;
-  padding-bottom: 18px;
+  margin: 0 0 2px;
+  padding-bottom: 2px;
   border-bottom: 1px solid #e6eaf2;
 }
 
@@ -78,7 +79,7 @@
 }
 
 .bk-form-head h2 {
-  margin: 0 0 6px;
+  margin: 0 0 2px;
   font-size: 20px;
   line-height: 1.25;
   font-weight: 600;
@@ -97,19 +98,19 @@
 .bk-form {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 7px;
 }
 
 .bk-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 14px;
+  gap: 7px 14px;
 }
 
 .bk-field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 2px;
   min-width: 0;
 }
 
@@ -118,6 +119,98 @@
   font-size: 13px;
   font-weight: 600;
   color: #1c2340;
+}
+
+.bk-schedule {
+  min-width: 0;
+  margin: 0;
+  padding: 4px 14px 8px;
+  border: 1px solid #d7deea;
+  border-radius: 12px;
+  background: #f7fafc;
+}
+
+.bk-schedule legend {
+  padding: 0 5px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bk-schedule-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(130px, 1fr);
+  gap: 18px;
+}
+
+.bk-month-nav,
+.bk-week,
+.bk-days {
+  display: grid;
+  align-items: center;
+  text-align: center;
+}
+
+.bk-month-nav {
+  grid-template-columns: 32px 1fr 32px;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.bk-week,
+.bk-days {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.bk-week {
+  font-size: 12px;
+  color: #566377;
+}
+
+.bk-calendar button {
+  min-height: 32px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #1c2340;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.bk-month-nav button {
+  font-size: 21px;
+}
+
+.bk-calendar button:hover:enabled {
+  background: #daedf4;
+}
+
+.bk-calendar button[aria-pressed="true"],
+.bk-calendar button[aria-pressed="true"]:hover {
+  background: #155a75;
+  color: white;
+}
+
+.bk-calendar button:focus-visible {
+  outline: 2px solid #007898;
+  outline-offset: -2px;
+}
+
+.bk-calendar button:disabled {
+  color: #a7afbc;
+  cursor: default;
+}
+
+.bk-time {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.bk-date-summary {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .bk-req {
@@ -138,7 +231,7 @@
 
 .bk-field input,
 .bk-field select {
-  height: 44px;
+  height: 40px;
   padding: 0 12px;
 }
 
@@ -174,9 +267,18 @@
   gap: 8px;
 }
 
+.bk-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: grid;
+  gap: 4px;
+  padding: 6px 0 10px;
+  background: #fff;
+}
+
 .bk-submit {
   height: 46px;
-  margin-top: 4px;
   border: 0;
   border-radius: 8px;
   background: #00b4d8;
@@ -245,8 +347,7 @@
   gap: 12px;
 }
 
-.bk-tile,
-.bk-tile--expert {
+.bk-tile {
   padding: 16px;
   border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 16px;
@@ -279,7 +380,6 @@
   color: #fff;
 }
 
-.bk-ico--cal,
 .bk-ico--talk {
   background: rgba(255, 255, 255, 0.55);
   color: #1c2340;
@@ -325,6 +425,71 @@
   outline-offset: 2px;
 }
 
+.bk-float {
+  display: none;
+}
+
+.bk-float-btn {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.bk-float-btn--call::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 2px solid rgba(26, 115, 232, 0.7);
+  border-radius: 999px;
+  pointer-events: none;
+  animation: bk-float-ring 1.8s ease-out infinite;
+}
+
+.bk-float-btn--call {
+  border-radius: 999px;
+  border: 2px solid #58acf8;
+  background: linear-gradient(135deg, #36a9ff, #0866f5 60%, #0048c7);
+  box-shadow: 0 5px 25px rgba(8, 102, 245, 0.35);
+}
+
+.bk-float-btn--wa {
+  width: 60px;
+  height: 60px;
+  background: url("images/contact/whatsapp.svg") center / contain no-repeat;
+}
+
+.bk-float-btn:hover,
+.bk-float-btn:focus-visible {
+  outline: 2px solid #00b4d8;
+  outline-offset: 3px;
+}
+
+@keyframes bk-float-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-float-btn--call::before {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 @media (max-width: 860px) {
   .bk-overlay {
     padding: 0;
@@ -336,6 +501,8 @@
     width: 100%;
     max-height: 100dvh;
     height: 100dvh;
+    grid-auto-rows: max-content;
+    scroll-padding-bottom: 150px;
     border-radius: 0;
     overflow: auto;
   }
@@ -361,7 +528,32 @@
     background: #12324a;
   }
 
-  .bk-aside h3 {
-    font-size: 28px;
+  .bk-aside {
+    display: none;
+  }
+
+  .bk-float {
+    position: fixed;
+    right: 8px;
+    bottom: 96px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 540px) {
+  .bk-schedule-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bk-time {
+    grid-template-columns: 1fr;
+  }
+
+  .bk-calendar button {
+    min-height: 38px;
   }
 }
